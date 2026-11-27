@@ -1,0 +1,31 @@
+{
+  "name": "evaluation",
+  "episodes_per_seed": 20,
+  "seeds": [101, 102],
+  "max_steps": 70,
+  "image_size": 64,
+  "templates": {
+    "train": ["train"],
+    "unseen_paraphrases": ["eval"]
+  },
+  "metrics": [
+    "success_rate",
+    "collision_rate",
+    "mean_steps",
+    "latency_ms_mean",
+    "latency_ms_p95"
+  ],
+  "world_model_metrics": [
+    "tcp_mae_m",
+    "cube_mae_m",
+    "gripper_mae",
+    "drift_h1..h20"
+  ],
+  "action_selection": {
+    "horizon_steps": 1,
+    "n_candidates": 11,
+    "lambda_lift": 1.0,
+    "lambda_other_cube": 5.0,
+    "lambda_table_push": 25.0
+  }
+}

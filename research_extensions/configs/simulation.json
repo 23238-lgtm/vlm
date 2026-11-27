@@ -1,0 +1,33 @@
+{
+  "image_size": 64,
+  "max_steps": 70,
+  "control_substeps": 15,
+  "physics_timestep": 0.002,
+  "max_ee_step_m": 0.02,
+  "randomize_cubes": true,
+  "cube_colors": ["red", "green", "blue"],
+  "cube_half_size_m": 0.02,
+  "cube_mass_kg": 0.02,
+  "cube_region": {
+    "x": [0.16, 0.26],
+    "y": [-0.20, 0.20],
+    "min_sep": 0.075,
+    "bin_clearance": 0.095
+  },
+  "bins": {
+    "red": [0.30, -0.17],
+    "green": [0.30, 0.17],
+    "blue": [0.34, 0.0]
+  },
+  "camera": {
+    "name": "agentview",
+    "pos": [0.62, -0.40, 0.52],
+    "target": [0.17, 0.0, 0.03],
+    "fovy": 45
+  },
+  "success": {
+    "bin_half_width_m": 0.045,
+    "max_cube_z_m": 0.06,
+    "min_gripper_aperture_m": 0.045
+  }
+}

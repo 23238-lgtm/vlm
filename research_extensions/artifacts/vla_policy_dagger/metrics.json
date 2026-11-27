@@ -1,0 +1,41 @@
+{
+  "modalities": "full",
+  "text_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "vision_encoder": "resnet18_imagenet1k_v1",
+  "trainable_parameters": 282244,
+  "n_train_samples": 11004,
+  "n_val_samples": 2412,
+  "n_test_samples": 2357,
+  "n_train_episodes": 252,
+  "n_val_episodes": 54,
+  "n_test_episodes": 54,
+  "best_epoch": 14,
+  "best_val_mse": 0.15838673513129378,
+  "train_seconds": 59.79,
+  "seed": 0,
+  "config": {
+    "modalities": "full",
+    "vision_dim": 512,
+    "text_dim": 384,
+    "proprio_dim": 8,
+    "action_dim": 4,
+    "hidden": 256,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 60,
+    "batch_size": 64,
+    "seed": 0,
+    "out_dir": "runs/vla",
+    "patience": 12
+  },
+  "train_mse": 0.05794377799675015,
+  "val_mse": 0.15838673513129378,
+  "test_mse": 0.13996149055220386,
+  "test_mae_per_dim": [
+    0.20936378836631775,
+    0.282585471868515,
+    0.24338088929653168,
+    0.07846657186746597
+  ]
+}

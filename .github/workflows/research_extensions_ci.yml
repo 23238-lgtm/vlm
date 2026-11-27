@@ -1,0 +1,55 @@
+name: research_extensions CI
+
+on:
+  push:
+    paths:
+      - "research_extensions/**"
+      - ".github/workflows/research_extensions_ci.yml"
+  pull_request:
+    paths:
+      - "research_extensions/**"
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.10", "3.11"]
+
+    defaults:
+      run:
+        working-directory: research_extensions
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      - name: Install core dependencies (CPU PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install mujoco numpy pillow pytest ruff mypy matplotlib pandas
+
+      - name: Lint (ruff)
+        run: ruff check vla_wm scripts tests
+
+      - name: Type check (mypy, non-blocking)
+        run: mypy vla_wm || echo "mypy reported issues (see log)"
+        continue-on-error: true
+
+      - name: Unit tests (no rendering, no network weights)
+        run: pytest tests -q --ignore=tests/test_environment.py
+
+      - name: Environment + MuJoCo rendering smoke test
+        run: python scripts/01_verify_environment.py
+        env:
+          # headless Linux needs an off-screen GL backend; Windows uses WGL by default
+          MUJOCO_GL: ${{ matrix.os == 'ubuntu-latest' && 'osmesa' || 'wgl' }}

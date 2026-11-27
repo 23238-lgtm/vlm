@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vla-wm"
+version = "0.1.0"
+description = "Simulation-only VLA + action-conditioned world model research extension"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.setuptools]
+packages = ["vla_wm", "vla_wm.env", "vla_wm.data", "vla_wm.models", "vla_wm.train", "vla_wm.eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["slow: tests that take more than a few seconds"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = ["data", "runs", "results", "outputs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+"tests/*.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+disallow_untyped_defs = false
+check_untyped_defs = true
+exclude = "(data|runs|results|outputs)/"
+
+[[tool.mypy.overrides]]
+module = ["mujoco.*", "torch.*", "torchvision.*", "transformers.*"]
+ignore_missing_imports = true

@@ -1,0 +1,17 @@
+# generated datasets (regenerate with scripts/02_collect_data.py, ~2 min)
+data/
+data_*/
+features_*.npz
+
+# trained runs (final checkpoints are copied into artifacts/ and committed)
+runs/
+
+# per-condition evaluation dumps (aggregate results live in results/results.*)
+results/eval_*/
+results/smoke_*/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

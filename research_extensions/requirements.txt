@@ -1,0 +1,21 @@
+# Direct dependencies for research_extensions, pinned to the versions that produced
+# results/RESULTS.md on Windows 11 + Python 3.10 (CPU-only).
+#
+# Full transitive lock: requirements-lock.txt (pip freeze of the tested environment).
+#
+# PyTorch is installed from the CPU wheel index on purpose (see docs/ENVIRONMENT.md):
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+
+mujoco==3.3.7
+numpy==2.2.6
+torch==2.11.0
+torchvision==0.26.0
+transformers==5.6.2
+pillow==12.3.0
+
+# tooling and analysis
+pytest==9.2.0
+ruff==0.17.6
+mypy==2.4.1
+matplotlib==3.10.9
+pandas==2.3.3

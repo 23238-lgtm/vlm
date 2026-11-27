@@ -1,0 +1,12 @@
+{
+  "policy": "VLAPolicy (frozen encoders + trained fusion/action head)",
+  "modalities": "full",
+  "trainable_parameters": 478852,
+  "frozen_vision_encoder": "resnet18_imagenet1k_v1",
+  "frozen_text_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "training_data": "scripted differential-IK expert in a MuJoCo tabletop scene",
+  "not_a_foundation_model": "no VLA foundation model was fine-tuned; encoders are frozen",
+  "best_val_mse": 0.056135678811253406,
+  "n_train_samples": 5881,
+  "dataset": "data_bc"
+}

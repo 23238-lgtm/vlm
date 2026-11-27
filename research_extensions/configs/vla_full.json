@@ -1,0 +1,27 @@
+{
+  "name": "vla_full",
+  "modalities": "full",
+  "vision_dim": 512,
+  "text_dim": 384,
+  "proprio_dim": 8,
+  "action_dim": 4,
+  "hidden": 256,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "epochs": 60,
+  "batch_size": 64,
+  "patience": 12,
+  "seed": 0,
+  "out_dir": "runs/vla_full_s0",
+  "encoders": {
+    "vision": "resnet18_imagenet1k_v1 (frozen)",
+    "text": "sentence-transformers/all-MiniLM-L6-v2 (frozen)"
+  },
+  "data": {
+    "source": "scripts/02_collect_data.py --episodes 200 --seed 0",
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "split_level": "episode"
+  }
+}

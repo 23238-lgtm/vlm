@@ -1,0 +1,275 @@
+{
+  "actor": "round2",
+  "pooled": {
+    "n_episodes": 40,
+    "success_rate": 0.0,
+    "mean_steps": 70.0,
+    "mean_collisions": 20.0,
+    "collision_rate": 0.725,
+    "latency_ms_mean": 26.94433924997481,
+    "latency_ms_p95": 47.257745000388226
+  },
+  "per_seed": {
+    "101": {
+      "n_episodes": 20,
+      "success_rate": 0.0,
+      "mean_steps": 70.0,
+      "mean_collisions": 19.75,
+      "collision_rate": 0.7,
+      "latency_ms_mean": 27.221753642856388,
+      "latency_ms_p95": 47.40319499760516
+    },
+    "102": {
+      "n_episodes": 20,
+      "success_rate": 0.0,
+      "mean_steps": 70.0,
+      "mean_collisions": 20.25,
+      "collision_rate": 0.75,
+      "latency_ms_mean": 26.666924857093232,
+      "latency_ms_p95": 46.66176500122672
+    }
+  },
+  "templates": "train",
+  "episodes": [
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "the red cube belongs in the blue bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 15,
+      "instruction": "the green cube belongs in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 42,
+      "instruction": "place the green cube into the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 11,
+      "instruction": "grasp the red cube and drop it in the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 34,
+      "instruction": "put the blue cube in the blue bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 43,
+      "instruction": "grasp the green cube and drop it in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "the green cube belongs in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "the blue cube belongs in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "place the red cube into the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "grasp the red cube and drop it in the blue bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 49,
+      "instruction": "grasp the blue cube and drop it in the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 15,
+      "instruction": "move the green cube to the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 15,
+      "instruction": "move the green cube to the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 21,
+      "instruction": "place the green cube into the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 17,
+      "instruction": "move the red cube to the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "pick up the red cube and place it in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 40,
+      "instruction": "grasp the red cube and drop it in the blue bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 11,
+      "instruction": "the blue cube belongs in the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 61,
+      "instruction": "move the blue cube to the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 21,
+      "instruction": "grasp the blue cube and drop it in the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 22,
+      "instruction": "place the green cube into the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "the green cube belongs in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 44,
+      "instruction": "put the red cube in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 11,
+      "instruction": "move the blue cube to the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 19,
+      "instruction": "the green cube belongs in the blue bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 34,
+      "instruction": "grasp the green cube and drop it in the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 62,
+      "instruction": "put the red cube in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 1,
+      "instruction": "move the red cube to the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 16,
+      "instruction": "grasp the blue cube and drop it in the blue bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "grasp the green cube and drop it in the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 5,
+      "instruction": "place the blue cube into the blue bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 42,
+      "instruction": "put the blue cube in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "grasp the green cube and drop it in the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 1,
+      "instruction": "grasp the blue cube and drop it in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "pick up the blue cube and place it in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 24,
+      "instruction": "put the green cube in the blue bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 26,
+      "instruction": "place the red cube into the blue bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 61,
+      "instruction": "put the green cube in the green bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 37,
+      "instruction": "pick up the blue cube and place it in the red bin"
+    },
+    {
+      "success": false,
+      "steps": 70,
+      "collisions": 0,
+      "instruction": "move the green cube to the red bin"
+    }
+  ]
+}
