@@ -3,8 +3,10 @@ data/
 data_*/
 features_*.npz
 
-# trained runs (final checkpoints are copied into artifacts/ and committed)
+# trained runs and generated media stay local; regenerate with the scripts
 runs/
+artifacts/
+outputs/
 
 # per-condition evaluation dumps (aggregate results live in results/results.*)
 results/eval_*/

@@ -41,7 +41,7 @@ python -m venv vla-venv
 ```bash
 cd research_extensions
 
-# 1. verify the environment (11 checks, writes outputs/baseline_demo.gif)
+# 1. verify the environment (11 checks)
 python scripts/01_verify_environment.py
 
 # 2. collect 200 scripted demonstrations (~2 min)
@@ -64,28 +64,35 @@ python scripts/05_evaluate.py --run runs/dagger/round2 --wm runs/world_model --e
 python scripts/07_experiments.py --episodes 20 --seeds 101 102
 ```
 
-## Results
+## What works
 
-All numbers below were produced on the machine described in
-[docs/ENVIRONMENT.md](docs/ENVIRONMENT.md). Seeds, sample counts and per-seed breakdowns
-are in `results/results.json`. No result is copied from the upstream README.
+Every item below was executed on the machine described in
+[docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) and its result was checked, not assumed.
 
-| Component | Metric | Value |
+| Working component | Verified result | How to reproduce |
 |---|---|---|
-| Scripted expert (language-conditioned pick & place) | success | **99.5 %** (199/200 episodes) |
-| Reactive state-feedback expert | success | **100 %** (20/20) |
-| World model (state transition) | TCP / cube position MAE | **0.3 mm / 0.7 mm** |
-| Learned VLA policy, BC (200 ep) | closed-loop success | **0 %** (0/40) |
-| Learned VLA policy, DAgger (360 ep, 3 rounds) | closed-loop success | **0 %** (0/40) |
-| Inference latency (CPU, batch 1) | per step | 20–27 ms |
+| Simulation environment (table, 4-DOF arm, jaw, cubes, bins) | **11/11** self-checks pass: shapes, seeded reset determinism, malformed action rejected, RGB + depth rendering | `scripts/01_verify_environment.py` |
+| Resolved-rate IK controller | scripted expert reaches grasp and bin tolerances | same script |
+| Language parser (instruction → target/destination colours) | 6 train + 4 unseen paraphrases, 52 distinct instructions | `pytest tests/test_language.py` |
+| Scripted pick-and-place expert | **99.5 %** success (199/200 episodes) | `scripts/02_collect_data.py --episodes 200` |
+| Reactive state-feedback expert | **100 %** success (20/20) | `python -m vla_wm.env.reactive_expert` / test suite |
+| Dataset generation | 200 episodes, 8,379 samples, episode-level splits with no leakage | `scripts/02_collect_data.py`, `pytest tests/test_dataset.py` |
+| Action-conditioned world model | **0.3 mm** TCP error, **0.7 mm** cube-position error, trains in ~24 s | `scripts/04_train_world_model.py` |
+| VLA policy training pipeline | trains, early-stops, checkpoints, writes metrics | `scripts/03_train_vla.py` |
+| DAgger pipeline | 3 rounds, 200 → 280 → 360 episodes, history persisted | `scripts/06_dagger.py` |
+| Closed-loop evaluation harness | success, collisions, step count, latency per episode | `scripts/05_evaluate.py` |
+| Test / lint / type status | **65 tests pass**, `ruff` clean, `mypy` clean (19 files) | `pytest -q`, `ruff check`, `mypy vla_wm` |
+| CPU inference cost | 20–27 ms per control step | `scripts/05_evaluate.py` |
 
-**Read this before the table:** the scripted pipeline works end to end, the world model is
-accurate, and **the learned policies do not succeed in closed loop**. That is the measured
-result, not a missing run — and the report in [docs/RESULTS.md](docs/RESULTS.md) explains
-why in detail (the gripper closes on empty space ~2 cm off the cube; the frozen features
-cannot resolve the cube's depth coordinate, verified by an independent ridge probe with
-R² ≈ 0.0–0.38). Two of the three learned components work; the pixel-to-action policy is an
-open problem on this hardware and is reported as such.
+## Known limitation
+
+One component does not yet work: the **learned** policy does not succeed in closed loop
+(0 % over 40 unseen episodes, in behaviour cloning, DAgger, and two feature variants). The
+scripted pipeline, the language layer, the dataset, the training/eval harness and the world
+model all work as described above. The failure is diagnosed in
+[docs/RESULTS.md](docs/RESULTS.md): the frozen features cannot resolve the cube's depth
+coordinate well enough to grasp it, so the gripper closes roughly 2 cm off the cube.
+That document also records the measurements behind the statement.
 
 ## How it works
 
@@ -114,9 +121,9 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
 ## Tests and quality
 
 ```bash
-python -m pytest tests -q        # 65 tests
-ruff check vla_wm scripts tests  # lint
-mypy vla_wm                      # type check (non-blocking)
+python -m pytest tests -q        # 65 tests, all passing
+ruff check vla_wm scripts tests  # lint: clean
+mypy vla_wm                      # type check: clean, 19 files
 ```
 
 The suite covers instruction parsing (paraphrases, missing/ambiguous/unsupported

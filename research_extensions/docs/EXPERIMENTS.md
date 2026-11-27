@@ -23,7 +23,7 @@ versus control.
 
 ```bash
 python scripts/05_evaluate.py --expert --episodes 40
-python scripts/05_evaluate.py --run artifacts/vla_policy --episodes 40
+python scripts/05_evaluate.py --run runs/vla_full_s0 --episodes 40
 ```
 
 ## B — Modality ablation
@@ -50,7 +50,7 @@ state, and the lowest-cost one is executed. Costs include a term for disturbing
 non-target cubes (a proxy for collisions that the state model can observe).
 
 ```bash
-python scripts/05_evaluate.py --run artifacts/vla_policy --wm artifacts/world_model
+python scripts/05_evaluate.py --run runs/vla_full_s0 --wm runs/world_model
 ```
 
 ## D — Seen vs unseen instructions
@@ -61,8 +61,8 @@ randomised on every episode in *both* conditions, so "unseen positions" holds th
 this experiment isolates instruction generalisation.
 
 ```bash
-python scripts/05_evaluate.py --run artifacts/vla_policy --templates train
-python scripts/05_evaluate.py --run artifacts/vla_policy --templates eval
+python scripts/05_evaluate.py --run runs/vla_full_s0 --templates train
+python scripts/05_evaluate.py --run runs/vla_full_s0 --templates eval
 ```
 
 ## E — World-model one-step error and multi-step drift
